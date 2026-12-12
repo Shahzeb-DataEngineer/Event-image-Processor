@@ -1,74 +1,276 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Image Batch Processor</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Image Batch Processor v2.0 - Add logos to all your event photos at once</title>
+<meta name="description" content="Free tool to add university and society logos to hundreds of event photos in one go. Runs fully in your browser. Your photos are never uploaded to a server.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%236d5cff'/%3E%3Crect x='14' y='14' width='30' height='30' rx='6' fill='%23ffffff'/%3E%3Crect x='56' y='14' width='30' height='30' rx='6' fill='%23ffd166'/%3E%3Crect x='14' y='56' width='72' height='30' rx='6' fill='%23ffffff' opacity='0.55'/%3E%3C/svg%3E">
 </head>
 <body>
-  <div class="container">
-    <!-- Main Heading -->
-    <h1>Event Images Batch Processor</h1>
 
-    <!-- Upload Section -->
-    <div class="upload-section">
-      <div class="upload-field">
-        <label for="imageZip">📁 Event Images:</label>
-        <input type="file" id="imageZip" accept=".zip">
-      </div>
-      <div class="upload-field">
-        <label for="uniLogo">🏫 University Logo:</label>
-        <input type="file" id="uniLogo" accept="image/*">
-      </div>
-      <div class="upload-field">
-        <label for="chapterLogo">🌟 Chapter Logo:</label>
-        <input type="file" id="chapterLogo" accept="image/*">
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-badge-row">
+      <span class="badge badge-version">v2.0</span>
+      <span class="badge badge-free">Free, no sign up</span>
+    </div>
+    <h1>Event Image Batch Processor</h1>
+    <p class="hero-sub">Add your university and society logos to all your event photos in one go. Pick the photos, place the logos, download everything as one ZIP.</p>
+    <p class="privacy-note">
+      <span class="privacy-icon" aria-hidden="true">&#128274;</span>
+      <strong>Private by design:</strong> everything runs inside your browser. Your photos are never uploaded to a server.
+    </p>
+    <div class="hero-actions">
+      <a href="#tool" class="btn btn-primary">Start branding photos</a>
+      <button type="button" id="demoBtnTop" class="btn btn-ghost">Try with sample photos</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="tool">
+
+  <!-- STEP 1 -->
+  <section class="card" id="step1">
+    <div class="card-head">
+      <span class="step-num">1</span>
+      <div>
+        <h2>Add your photos</h2>
+        <p>Drag and drop photos here, or click to browse. You can also drop a ZIP file full of photos.</p>
       </div>
     </div>
 
-    <!-- Process Button -->
-    <button id="processBtn">Process Images</button>
+    <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Add photos by clicking or dropping files here">
+      <div class="drop-icon" aria-hidden="true">&#128247;</div>
+      <p class="drop-title">Drop photos or a ZIP file here</p>
+      <p class="drop-sub">or <span class="linklike">click to browse your device</span></p>
+      <p class="drop-hint">JPG, PNG and WebP photos. A ZIP containing photos works too. You can add more photos later, they will be added to the list.</p>
+    </div>
+    <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp,.zip,application/zip" multiple hidden>
 
-    <!-- Status Message -->
-    <p id="status"></p>
+    <div id="photoMeta" class="photo-meta" hidden>
+      <span id="photoCount"></span>
+      <button type="button" id="clearPhotosBtn" class="btn btn-small btn-danger-ghost">Remove all photos</button>
+    </div>
+    <div id="thumbGrid" class="thumb-grid"></div>
+    <p id="photoMessage" class="message" aria-live="polite"></p>
+  </section>
 
-    <!-- Two-Column Layout -->
-    <div class="two-column-layout">
-      <!-- Instructions Section -->
-      <div class="instructions">
-        <h2>How to Use</h2>
-        <ul>
-          <li>Upload a ZIP file containing event images (JPEG/PNG format).</li>
-          <li>Upload a transparent university logo (PNG format).</li>
-          <li>Upload a transparent chapter logo (PNG format).</li>
-          <li>Click the <strong>Process Images</strong> button to generate a new ZIP file with the logos applied.</li>
-		  <li>Share the downloaded event images! Made with ❤️ by Shahzeb Ali.</li>
-		</ul>
+  <!-- STEP 2 -->
+  <section class="card" id="step2">
+    <div class="card-head">
+      <span class="step-num">2</span>
+      <div>
+        <h2>Add your logos</h2>
+        <p>One logo is enough, two is better. A transparent PNG logo looks best. Leave a slot empty if you only have one logo.</p>
+      </div>
+    </div>
+
+    <div class="logo-grid">
+      <!-- Logo 1 -->
+      <div class="logo-slot" data-logo="0">
+        <h3>Logo 1 <span class="logo-example">for example your university logo</span></h3>
+        <div class="logo-picker" data-picker="0" tabindex="0" role="button" aria-label="Choose Logo 1 image">
+          <img class="logo-preview-img" data-logo-img="0" alt="" hidden>
+          <span class="logo-picker-text" data-picker-text="0">Click to choose Logo 1<br><small>PNG with transparent background works best</small></span>
+        </div>
+        <input type="file" id="logoInput0" accept="image/*" hidden>
+        <button type="button" class="btn btn-small btn-danger-ghost logo-remove" data-logo-remove="0" hidden>Remove Logo 1</button>
+
+        <div class="control">
+          <span class="control-label">Position</span>
+          <div class="pos-picker" data-pos-picker="0" role="radiogroup" aria-label="Logo 1 position">
+            <button type="button" class="pos-btn selected" data-pos="top-left" aria-label="Top left"><span class="pos-dot pos-tl"></span></button>
+            <button type="button" class="pos-btn" data-pos="top-right" aria-label="Top right"><span class="pos-dot pos-tr"></span></button>
+            <button type="button" class="pos-btn" data-pos="bottom-left" aria-label="Bottom left"><span class="pos-dot pos-bl"></span></button>
+            <button type="button" class="pos-btn" data-pos="bottom-right" aria-label="Bottom right"><span class="pos-dot pos-br"></span></button>
+          </div>
+        </div>
+
+        <div class="control">
+          <label for="logoSize0">Size <span class="control-value" id="logoSizeVal0">12% of photo width</span></label>
+          <input type="range" id="logoSize0" min="4" max="40" step="1" value="12">
+        </div>
+        <div class="control">
+          <label for="logoOpacity0">Opacity <span class="control-value" id="logoOpacityVal0">100%</span></label>
+          <input type="range" id="logoOpacity0" min="10" max="100" step="1" value="100">
+        </div>
+        <div class="control">
+          <label for="logoMargin0">Distance from edge <span class="control-value" id="logoMarginVal0">2.5% of photo width</span></label>
+          <input type="range" id="logoMargin0" min="0" max="10" step="0.5" value="2.5">
+        </div>
       </div>
 
-      <!-- About Developer Section -->
-      <div class="about-developer">
-	    <h2>About Developer</h2>
-        <img src="shahzeb.png" alt="Shahzeb Ali" class="developer-photo">
-        <h3><strong>Shahzeb Ali</strong></h3>
-        <p>Microsoft Beta Student Ambassador</p>
-        <p>Data Science Student at University of the Punjab</p>
-        <div class="social-links">
-          <a href="https://github.com/Shahzeb-Ali-Web-Developer" target="_blank">GitHub</a>
-          <a href="https://linkedin.com/in/shahzeb2001" target="_blank">LinkedIn</a>
+      <!-- Logo 2 -->
+      <div class="logo-slot" data-logo="1">
+        <h3>Logo 2 <span class="logo-example">for example your society or chapter logo</span></h3>
+        <div class="logo-picker" data-picker="1" tabindex="0" role="button" aria-label="Choose Logo 2 image">
+          <img class="logo-preview-img" data-logo-img="1" alt="" hidden>
+          <span class="logo-picker-text" data-picker-text="1">Click to choose Logo 2<br><small>PNG with transparent background works best</small></span>
+        </div>
+        <input type="file" id="logoInput1" accept="image/*" hidden>
+        <button type="button" class="btn btn-small btn-danger-ghost logo-remove" data-logo-remove="1" hidden>Remove Logo 2</button>
+
+        <div class="control">
+          <span class="control-label">Position</span>
+          <div class="pos-picker" data-pos-picker="1" role="radiogroup" aria-label="Logo 2 position">
+            <button type="button" class="pos-btn" data-pos="top-left" aria-label="Top left"><span class="pos-dot pos-tl"></span></button>
+            <button type="button" class="pos-btn selected" data-pos="top-right" aria-label="Top right"><span class="pos-dot pos-tr"></span></button>
+            <button type="button" class="pos-btn" data-pos="bottom-left" aria-label="Bottom left"><span class="pos-dot pos-bl"></span></button>
+            <button type="button" class="pos-btn" data-pos="bottom-right" aria-label="Bottom right"><span class="pos-dot pos-br"></span></button>
+          </div>
+        </div>
+
+        <div class="control">
+          <label for="logoSize1">Size <span class="control-value" id="logoSizeVal1">12% of photo width</span></label>
+          <input type="range" id="logoSize1" min="4" max="40" step="1" value="12">
+        </div>
+        <div class="control">
+          <label for="logoOpacity1">Opacity <span class="control-value" id="logoOpacityVal1">100%</span></label>
+          <input type="range" id="logoOpacity1" min="10" max="100" step="1" value="100">
+        </div>
+        <div class="control">
+          <label for="logoMargin1">Distance from edge <span class="control-value" id="logoMarginVal1">2.5% of photo width</span></label>
+          <input type="range" id="logoMargin1" min="0" max="10" step="0.5" value="2.5">
         </div>
       </div>
     </div>
+    <p id="logoMessage" class="message" aria-live="polite"></p>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="card" id="step3">
+    <div class="card-head">
+      <span class="step-num">3</span>
+      <div>
+        <h2>Adjust and preview</h2>
+        <p>This is your first photo with the current settings. Move the sliders above and watch it update. Every photo will get the same treatment.</p>
+      </div>
+    </div>
+    <div class="preview-box">
+      <canvas id="previewCanvas" width="960" height="600"></canvas>
+      <p id="previewEmpty" class="preview-empty">Add at least one photo and one logo, and the live preview will appear here.<br>No photos handy? <button type="button" id="demoBtnPreview" class="linklike-btn">Try with sample photos</button></p>
+    </div>
+    <p id="previewCaption" class="preview-caption"></p>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="card" id="step4">
+    <div class="card-head">
+      <span class="step-num">4</span>
+      <div>
+        <h2>Process and download</h2>
+        <p>Choose the output format, then process. All branded photos come back as one ZIP file, keeping their original filenames.</p>
+      </div>
+    </div>
+
+    <div class="output-options">
+      <div class="control">
+        <span class="control-label">Output format</span>
+        <div class="segmented" role="radiogroup" aria-label="Output format">
+          <button type="button" id="formatJpg" class="seg-btn selected" aria-pressed="true">JPG <small>smaller files, best for sharing</small></button>
+          <button type="button" id="formatPng" class="seg-btn" aria-pressed="false">PNG <small>best quality, bigger files</small></button>
+        </div>
+      </div>
+      <div class="control" id="qualityControl">
+        <label for="qualityRange">JPG quality <span class="control-value" id="qualityVal">90%</span></label>
+        <input type="range" id="qualityRange" min="50" max="100" step="1" value="90">
+        <p class="control-hint">90% looks great and keeps files small. Use 100% only if you need maximum quality.</p>
+      </div>
+    </div>
+
+    <button type="button" id="processBtn" class="btn btn-primary btn-big">Process photos</button>
+    <p id="processHint" class="message" aria-live="polite"></p>
+
+    <div id="progressWrap" class="progress-wrap" hidden>
+      <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+      <p id="progressText" class="progress-text" aria-live="polite"></p>
+    </div>
+
+    <div id="resultBox" class="result-box" hidden>
+      <p id="resultText" class="result-text"></p>
+      <button type="button" id="downloadBtn" class="btn btn-success btn-big">Download branded-images.zip</button>
+      <p class="result-hint">The ZIP keeps your original filenames. If the download does not start, click the button again.</p>
+    </div>
+  </section>
+
+  <!-- HOW TO USE -->
+  <section class="card" id="howto">
+    <h2 class="section-title">How to use</h2>
+    <ol class="steps-list">
+      <li><strong>Add your photos.</strong> Drag them into the box in Step 1, click the box to browse, or drop a ZIP file that contains the photos. You will see thumbnails of everything you added. Remove any photo you do not want by clicking the cross on it.</li>
+      <li><strong>Add your logos.</strong> Click Logo 1 and choose your university logo. Click Logo 2 and choose your society or chapter logo. Only have one logo? Just fill one slot, that is fine.</li>
+      <li><strong>Place the logos.</strong> Pick a corner for each logo, then adjust size, opacity and distance from the edge with the sliders. The preview in Step 3 shows exactly how it will look.</li>
+      <li><strong>Check the preview.</strong> Make sure the logos are readable but not covering faces or important parts of the photo. A size around 10 to 15 percent works well for most event photos.</li>
+      <li><strong>Process and download.</strong> JPG is best for sharing on social media. Click Process photos, wait for the progress bar, then click the download button. You will get one ZIP file with all your branded photos inside.</li>
+    </ol>
+
+    <h3 class="subsection-title">Tips for best results</h3>
+    <ul class="tips-list">
+      <li><strong>Use transparent PNG logos.</strong> A logo with a transparent background blends into the photo. A JPG logo will show as a white or coloured box.</li>
+      <li><strong>Top corners are classic.</strong> University logo top-left and society logo top-right is the standard look for event coverage. Bottom corners work better when the top of your photos is busy.</li>
+      <li><strong>Do not make logos too big.</strong> If the logo is the first thing people notice, it is too big. Around 12 percent of the photo width is a good starting point.</li>
+      <li><strong>JPG for sharing, PNG for printing.</strong> JPG files are much smaller and look nearly identical on screen. Choose PNG only when you need perfect quality.</li>
+      <li><strong>Phone photos are handled.</strong> Photos taken in portrait or rotated on your phone keep their correct orientation automatically.</li>
+      <li><strong>Very large batches:</strong> 100 or more photos work fine. Keep the tab open while processing and give it a little time.</li>
+    </ul>
+  </section>
+
+  <!-- FAQ -->
+  <section class="card" id="faq">
+    <h2 class="section-title">Frequently asked questions</h2>
+    <div class="faq-item">
+      <h3>Is it free?</h3>
+      <p>Yes, completely free. No sign up, no watermark, no limit on the number of photos.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Are my photos uploaded anywhere?</h3>
+      <p>No. The tool runs entirely inside your browser on your own device. Your photos and logos never leave your computer or phone, and nothing is stored after you close the tab.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What formats can I use?</h3>
+      <p>Photos can be JPG, PNG or WebP, added one by one, many at once, or inside a ZIP file. Logos can be any image, but transparent PNG gives the cleanest result. Output is JPG or PNG, downloaded as a ZIP.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How many photos can I process at once?</h3>
+      <p>As many as your device can handle. Batches of 100 or more event photos are normal. Processing happens one photo at a time so the page stays responsive. Very large photos (over 8000 pixels on the longest side) are scaled down slightly so your browser does not run out of memory.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Why did some photos get skipped?</h3>
+      <p>If a file is damaged or is not really an image, it is skipped and the tool tells you how many were skipped and why. Everything else is still processed normally.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I use it on my phone?</h3>
+      <p>Yes, the page works on phones and tablets. For very large batches a laptop is faster, but small batches are fine on a phone.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="card about-card" id="about">
+    <img src="shahzeb.png" alt="Shahzeb Ali" class="about-photo" onerror="this.style.display='none'">
+    <div class="about-text">
+      <h2 class="section-title">About the developer</h2>
+      <p><strong>Shahzeb Ali</strong> is a Data Engineer from Lahore, Pakistan. He built this tool as a student so university societies could brand event photos in minutes instead of editing them one by one. Version 2.0 is a full rebuild with live preview, flexible logo placement and support for large batches.</p>
+      <div class="about-links">
+        <a href="https://github.com/Shahzeb-DataEngineer" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/shahzeb2001" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://shahzeb-dataengineer.github.io/Portfolio/" target="_blank" rel="noopener">Website</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Event Image Batch Processor v2.0. Made by <a href="https://github.com/Shahzeb-DataEngineer" target="_blank" rel="noopener">Shahzeb Ali</a>. Free and open source under the MIT License.</p>
+    <p class="footer-sub">Your photos never leave your device. This page only loads two small libraries (JSZip and FileSaver) to create the download ZIP.</p>
   </div>
+</footer>
 
-
-  <script src="https://cdn.jsdelivr.net/npm/jszip/dist/jszip.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jszip-utils/dist/jszip-utils.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/file-saver/dist/FileSaver.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/pica/dist/pica.min.js"></script>
-  <script src="script.js"></script>
-  
-
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
